@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <div class="small text-muted">Jugador:</div>
+            <div class="fw-semibold">{{ name }}</div>
+          </div>
+          <div class="text-end">
+            <div class="small text-muted">Intento:</div>
+            <div class="fw-semibold">{{ attempt + 1 }} / 3</div>
+          </div>
+        </div>
+
+        <hr/>
+
+        <h2 class="h5 mb-3">Memoriza estos {{ count }} número(s) de {{ digits }} dígitos</h2>
+
+        <!-- Zona de memorización -->
+        <div id="memorize-area" class="memorize-area text-center border rounded p-4 mb-3">
+          {% for n in numbers %}
+            <div class="display-number">{{ n }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="alert alert-secondary" id="timer-info">
+          Tienes <span id="seconds-left">5</span> segundos para memorizar. Luego se ocultarán.
+        </div>
+
+        <!-- Formulario de respuestas (oculto al inicio) -->
+        <form id="answers-form" method="post" class="d-none">
+          <label class="form-label">Escribe los números en el mismo orden, separados por espacios o comas</label>
+          <input type="text" name="answers" class="form-control mb-2" placeholder="Ej: 123 456 789" autocomplete="off" required/>
+          <button class="btn btn-success">Enviar intento</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-3">
+      <div class="badge bg-info-subtle text-dark p-2">Puntaje acumulado: <strong>{{ score }}</strong></div>
+      <button id="hide-now" class="btn btn-outline-secondary btn-sm">Ocultar y responder</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let seconds = 5; // Tiempo de memorización
+  const secondsEl = document.getElementById("seconds-left");
+  const timerInfo = document.getElementById("timer-info");
+  const memorizeArea = document.getElementById("memorize-area");
+  const answersForm = document.getElementById("answers-form");
+  const btnHide = document.getElementById("hide-now");
+
+  function hideAndAsk() {
+    memorizeArea.classList.add("blurred");
+    memorizeArea.style.visibility = "hidden";
+    timerInfo.classList.add("d-none");
+    answersForm.classList.remove("d-none");
+    document.querySelector('[name="answers"]').focus();
+  }
+
+  const interval = setInterval(() => {
+    seconds -= 1;
+    if (secondsEl) secondsEl.textContent = seconds;
+    if (seconds <= 0) {
+      clearInterval(interval);
+      hideAndAsk();
+    }
+  }, 1000);
+
+  btnHide.addEventListener("click", (e) => {
+    e.preventDefault();
+    clearInterval(interval);
+    hideAndAsk();
+  });
+</script>
+{% endblock %}

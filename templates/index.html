@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    
+    <!-- ?? Columna izquierda: Formulario -->
+    <div class="col-md-9">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h3 mb-1">Memorizer</h1>
+
+          <form method="POST">
+            <div class="mb-3">
+              <label for="name" class="form-label">Nombre del jugador</label>
+              <input type="text" name="name" id="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="digits" class="form-label">Dígitos por número</label>
+              <select name="digits" id="digits" class="form-select">
+                <option value="3">3 dígitos</option>
+                <option value="4">4 dígitos</option>
+                <option value="5">5 dígitos</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="count" class="form-label">Cantidad de números a memorizar</label>
+              <input type="number" name="count" id="count" class="form-control" value="" min="1" max="20">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Comenzar</button>
+          </form>
+
+          <p class="text-muted small mt-3 mb-0">
+            Tendrás <strong>3 intentos</strong>. Tu puntaje será la suma total de aciertos.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ?? Columna derecha: Últimos jugadores -->
+    <div class="col-md-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h6 mb-3 text-center"> Últimos 3 jugadores</h2>
+
+          {% if ultimos %}
+            <div class="table-responsive">
+              <table class="table table-striped table-hover table-sm align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Jugador</th>
+                    <th class="text-end">Puntaje</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for r in ultimos %}
+                  <tr>
+                    <td class="fw-semibold">{{ r.name }}</td>
+                    <td class="text-end">
+                      <span class="badge bg-primary">{{ r.score }}</span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="text-muted text-center mb-0">Aún no hay resultados registrados.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

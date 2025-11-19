@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <div class="card shadow-sm">
+      <div class="card-body p-4 text-center">
+
+        {# Calcula el porcentaje en la plantilla #}
+        {% if max_score and max_score > 0 %}
+          {% set pct = (score * 100 / max_score) %}
+        {% else %}
+          {% set pct = 0 %}
+        {% endif %}
+
+        {# Título dinámico según desempeño #}
+        {% if pct >= 80 %}
+          {% set titulo = "¡Excelente memoria! ??" %}
+          {% set color = "success" %}
+        {% elif pct >= 50 %}
+          {% set titulo = "¡Bien hecho! Puedes mejorar un poco. ??" %}
+          {% set color = "warning" %}
+        {% else %}
+          {% set titulo = "Sigue practicando ?? Tu memoria mejorará con cada intento." %}
+          {% set color = "danger" %}
+        {% endif %}
+
+        <h1 class="h4 mb-3 text-{{ color }}">{{ titulo }}</h1>
+
+        <p class="mb-1">Jugador: <strong>{{ name }}</strong></p>
+        <p class="mb-1">Dígitos por número: <strong>{{ digits }}</strong></p>
+        <p class="mb-1">Números por intento: <strong>{{ count }}</strong></p>
+        <p class="mb-3">Intentos totales: <strong>{{ attempt }}</strong> / 3</p>
+
+        <div class="display-6 mb-1">{{ score }} / {{ max_score }}</div>
+        <p class="text-muted mb-3">Puntaje total ({{ pct|round(0, 'floor') }}%)</p>
+
+        {# Barra de progreso opcional (bonito y útil) #}
+        <div class="progress" role="progressbar" aria-label="Porcentaje de acierto"
+             aria-valuenow="{{ pct|round(0, 'floor') }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar bg-{{ color }}" style="width: {{ pct }}%"></div>
+        </div>
+
+        <a class="btn btn-primary mt-4" href="{{ url_for('index') }}">Jugar de nuevo</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
