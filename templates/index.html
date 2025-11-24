@@ -16,7 +16,7 @@
             </div>
 
             <div class="mb-3">
-              <label for="digits" class="form-label">Dígitos por número</label>
+              <label for="digits" class="form-label">Dígitos por Intento</label>
               <select name="digits" id="digits" class="form-select">
                 <option value="3">3 dígitos</option>
                 <option value="4">4 dígitos</option>
@@ -25,7 +25,7 @@
             </div>
 
             <div class="mb-3">
-              <label for="count" class="form-label">Cantidad de números a memorizar</label>
+              <label for="count" class="form-label">Grupo de números a memorizar</label>
               <input type="number" name="count" id="count" class="form-control" value="" min="1" max="20">
             </div>
 
@@ -59,7 +59,8 @@
                   <tr>
                     <td class="fw-semibold">{{ r.name }}</td>
                     <td class="text-end">
-                      <span class="badge bg-primary">{{ r.score }}</span>
+                      <span class="badge bg-primary">{{ r.total_score }}</span>
+
                     </td>
                   </tr>
                   {% endfor %}

@@ -12,3 +12,11 @@
 .blurred {
   filter: blur(8px);
 }
+body {
+    background-image: url('/static/img/fondo.PNG');
+    background-size: cover;        /* La imagen cubre toda la pantalla */
+    background-repeat: no-repeat;  /* No repetir la imagen */
+    background-position: center;   /* Centrada */
+    background-attachment: fixed;  /* No se mueve al hacer scroll */
+}
+
